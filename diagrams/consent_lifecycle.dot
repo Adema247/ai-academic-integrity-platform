@@ -1,0 +1,4 @@
+digraph L { rankdir=LR; graph[fontname="Helvetica",nodesep=0.35,ranksep=0.5,pad=0.2]; node[fontname="Helvetica",fontsize=11,shape=box,style="rounded,filled",fillcolor="#eef3f7",color="#3b6e8f"]; edge[color="#55616e",fontname="Helvetica",fontsize=9];
+ N[label="No consent\nnothing is processed"]; G[label="Consent given\nper purpose, versioned,\nvalid_until set"]; P[label="Processing\nupload / collection allowed\nfor consented purposes"]; W[label="Withdrawn\nprocessing stops"]; E[label="Erasure\nevents, reports, files\nof that purpose"]; T[label="Retention end\n(daily job)"]; Dl[label="Destroyed",fillcolor="#f7e1df",color="#b3261e"];
+ N->G[label="student signs\ncurrent text"]; G->P; P->W[label="POST .../withdraw"]; W->E[label="immediately\n(law: <= 15 working days)"]; P->T[label="purpose achieved /\nperiod expired"]; E->Dl; T->Dl;
+}
