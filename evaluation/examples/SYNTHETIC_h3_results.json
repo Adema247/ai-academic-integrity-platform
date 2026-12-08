@@ -1,0 +1,125 @@
+{
+  "n_projects": 12,
+  "n_students": 36,
+  "n_within_project_pairs": 39,
+  "inter_rater_tau_b_pooled": 0.46757190011951805,
+  "system": {
+    "tau_b_pooled": 0.5195243334661311,
+    "ci95": [
+      0.3158069703999446,
+      0.7150969419341943
+    ]
+  },
+  "baselines": {
+    "commits": {
+      "tau_b_pooled": 0.23684210526315788,
+      "ci95": [
+        -0.12,
+        0.5871365639519862
+      ],
+      "system_minus_baseline": 0.2826822282029733,
+      "diff_ci95": [
+        -0.0625,
+        0.6350006350009525
+      ]
+    },
+    "lines": {
+      "tau_b_pooled": 0.25038669783359574,
+      "ci95": [
+        -0.05484084971070817,
+        0.5590169943749475
+      ],
+      "system_minus_baseline": 0.2691376356325354,
+      "diff_ci95": [
+        -0.11856551770834212,
+        0.6666666666666666
+      ]
+    }
+  },
+  "per_project": [
+    {
+      "project_id": "P01",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 1.0,
+      "tau_system": 1.0
+    },
+    {
+      "project_id": "P02",
+      "team_size": 2,
+      "raters": 2,
+      "kendall_w_raters": null,
+      "tau_system": null
+    },
+    {
+      "project_id": "P03",
+      "team_size": 4,
+      "raters": 2,
+      "kendall_w_raters": 1.0,
+      "tau_system": 0.6666666666666666
+    },
+    {
+      "project_id": "P04",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 0.75,
+      "tau_system": 0.3333333333333333
+    },
+    {
+      "project_id": "P05",
+      "team_size": 2,
+      "raters": 2,
+      "kendall_w_raters": null,
+      "tau_system": null
+    },
+    {
+      "project_id": "P06",
+      "team_size": 2,
+      "raters": 2,
+      "kendall_w_raters": null,
+      "tau_system": null
+    },
+    {
+      "project_id": "P07",
+      "team_size": 4,
+      "raters": 2,
+      "kendall_w_raters": 0.425,
+      "tau_system": 0.5477225575051661
+    },
+    {
+      "project_id": "P08",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 0.75,
+      "tau_system": 1.0
+    },
+    {
+      "project_id": "P09",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 0.25,
+      "tau_system": -0.3333333333333333
+    },
+    {
+      "project_id": "P10",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 0.75,
+      "tau_system": 0.3333333333333333
+    },
+    {
+      "project_id": "P11",
+      "team_size": 4,
+      "raters": 2,
+      "kendall_w_raters": 1.0,
+      "tau_system": 0.3333333333333333
+    },
+    {
+      "project_id": "P12",
+      "team_size": 3,
+      "raters": 2,
+      "kendall_w_raters": 0.25,
+      "tau_system": 0.3333333333333333
+    }
+  ]
+}
