@@ -1,0 +1,6 @@
+# for the encoder and zero-shot baselines (Colab / GPU machine)
+-r requirements.txt
+torch>=2.2
+transformers>=4.44
+datasets>=2.20
+accelerate>=0.33
