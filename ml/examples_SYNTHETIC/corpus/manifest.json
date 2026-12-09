@@ -1,0 +1,30 @@
+{
+  "version": "toy",
+  "by": "source_topic",
+  "seed": 42,
+  "holdout_generators": [
+    "qwen"
+  ],
+  "holdout_humanizers": [
+    "tool_b"
+  ],
+  "near_duplicates_removed": 78,
+  "files": {
+    "train": {
+      "n": 266,
+      "sha256": "0cb207ce34b6938bb3c1675f04176c869e67a2b532fd78f18e90fe0d3815ddd4"
+    },
+    "dev": {
+      "n": 37,
+      "sha256": "353ab03da0808b34f558aa3e0e774fca38538cb7359cb5cc43a636292b7deb1d"
+    },
+    "test": {
+      "n": 77,
+      "sha256": "d29043a3a754328f10df9eeb3565194efb765742b65b83dc93562b335a455f18"
+    },
+    "unseen": {
+      "n": 190,
+      "sha256": "3389eee6f12f2bbed2538083c54af3a4824180b76eb6cd3bd10b640f75a62a08"
+    }
+  }
+}
