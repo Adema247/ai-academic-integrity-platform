@@ -1,0 +1,197 @@
+[
+ {
+  "predicted": "ai",
+  "probs": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "reasons": [
+   {
+    "feature": "hedge_rate",
+    "text": "hedges (maybe, кажется...) (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 3.1504571437835693,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "top10_word_share",
+    "text": "share of the 10 most frequent words (higher than typical human texts)",
+    "value": 0.6814814805984497,
+    "shap_towards_ai": -1.60175621509552,
+    "direction": "towards human"
+   },
+   {
+    "feature": "ellipsis_rate",
+    "text": "ellipses (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 1.4227309226989746,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "mean_sent_len",
+    "text": "average sentence length (higher than typical human texts)",
+    "value": 27.0,
+    "shap_towards_ai": 1.3728687763214111,
+    "direction": "towards AI"
+   }
+  ],
+  "note": "Style signals only. Academic or non-native writing can look similar; this is evidence for the instructor, not proof."
+ },
+ {
+  "predicted": "ai_humanized",
+  "probs": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "reasons": [
+   {
+    "feature": "hedge_rate",
+    "text": "hedges (maybe, кажется...) (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 3.274214267730713,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "top10_word_share",
+    "text": "share of the 10 most frequent words (higher than typical human texts)",
+    "value": 0.7454545497894287,
+    "shap_towards_ai": 2.1055638790130615,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "ellipsis_rate",
+    "text": "ellipses (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 1.4360175132751465,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "mean_sent_len",
+    "text": "average sentence length (lower than typical human texts)",
+    "value": 11.0,
+    "shap_towards_ai": -1.3676185607910156,
+    "direction": "towards human"
+   }
+  ],
+  "note": "Style signals only. Academic or non-native writing can look similar; this is evidence for the instructor, not proof."
+ },
+ {
+  "predicted": "ai",
+  "probs": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "reasons": [
+   {
+    "feature": "hedge_rate",
+    "text": "hedges (maybe, кажется...) (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 3.1555612087249756,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "top10_word_share",
+    "text": "share of the 10 most frequent words (higher than typical human texts)",
+    "value": 0.6793892979621887,
+    "shap_towards_ai": -1.606416940689087,
+    "direction": "towards human"
+   },
+   {
+    "feature": "ellipsis_rate",
+    "text": "ellipses (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 1.4279731512069702,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "mean_sent_len",
+    "text": "average sentence length (higher than typical human texts)",
+    "value": 26.200000762939453,
+    "shap_towards_ai": 1.3700346946716309,
+    "direction": "towards AI"
+   }
+  ],
+  "note": "Style signals only. Academic or non-native writing can look similar; this is evidence for the instructor, not proof."
+ },
+ {
+  "predicted": "ai",
+  "probs": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "reasons": [
+   {
+    "feature": "hedge_rate",
+    "text": "hedges (maybe, кажется...) (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 3.0818936824798584,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "top10_word_share",
+    "text": "share of the 10 most frequent words (higher than typical human texts)",
+    "value": 0.654411792755127,
+    "shap_towards_ai": -1.8783164024353027,
+    "direction": "towards human"
+   },
+   {
+    "feature": "ellipsis_rate",
+    "text": "ellipses (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 1.4011048078536987,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "mean_sent_len",
+    "text": "average sentence length (higher than typical human texts)",
+    "value": 27.200000762939453,
+    "shap_towards_ai": 1.3484692573547363,
+    "direction": "towards AI"
+   }
+  ],
+  "note": "Style signals only. Academic or non-native writing can look similar; this is evidence for the instructor, not proof."
+ },
+ {
+  "predicted": "ai_humanized",
+  "probs": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "reasons": [
+   {
+    "feature": "hedge_rate",
+    "text": "hedges (maybe, кажется...) (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 3.293890953063965,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "top10_word_share",
+    "text": "share of the 10 most frequent words (higher than typical human texts)",
+    "value": 0.7565217614173889,
+    "shap_towards_ai": 2.0977909564971924,
+    "direction": "towards AI"
+   },
+   {
+    "feature": "mean_sent_len",
+    "text": "average sentence length (lower than typical human texts)",
+    "value": 11.5,
+    "shap_towards_ai": -1.7988827228546143,
+    "direction": "towards human"
+   },
+   {
+    "feature": "ellipsis_rate",
+    "text": "ellipses (lower than typical human texts)",
+    "value": 0.0,
+    "shap_towards_ai": 1.4460687637329102,
+    "direction": "towards AI"
+   }
+  ],
+  "note": "Style signals only. Academic or non-native writing can look similar; this is evidence for the instructor, not proof."
+ }
+]

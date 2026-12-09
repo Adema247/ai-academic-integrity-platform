@@ -1,0 +1,598 @@
+{
+  "stylo_xgb": {
+    "threshold_from_dev": 5e-324,
+    "n_dev_human": 12,
+    "test": {
+      "n": 77,
+      "macro_f1": 1.0,
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "per_class": {
+        "human": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 48
+        },
+        "ai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 17
+        },
+        "ai_humanized": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 12
+        }
+      },
+      "confusion": [
+        [
+          48,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          12
+        ]
+      ],
+      "auroc": {
+        "human": 1.0,
+        "ai": 1.0,
+        "ai_humanized": 1.0,
+        "ai_vs_human": 1.0
+      },
+      "at_fpr_1pct": {
+        "threshold": 5e-324,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "n_ai": 29,
+        "n_human": 48
+      },
+      "ece": 0.0,
+      "by_language": {
+        "en": {
+          "n": 27,
+          "macro_f1": 1.0,
+          "macro_f1_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 7
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 4
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              7,
+              0
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ],
+          "auroc": {
+            "human": 1.0,
+            "ai": 1.0,
+            "ai_humanized": 1.0,
+            "ai_vs_human": 1.0
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "n_ai": 11,
+            "n_human": 16
+          },
+          "ece": 0.0
+        },
+        "kk": {
+          "n": 26,
+          "macro_f1": 1.0,
+          "macro_f1_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 6
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 4
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              6,
+              0
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ],
+          "auroc": {
+            "human": 1.0,
+            "ai": 1.0,
+            "ai_humanized": 1.0,
+            "ai_vs_human": 1.0
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "n_ai": 10,
+            "n_human": 16
+          },
+          "ece": 0.0
+        },
+        "ru": {
+          "n": 24,
+          "macro_f1": 1.0,
+          "macro_f1_ci95": [
+            0.9916666666666668,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 4
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 4
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              0,
+              0,
+              4
+            ]
+          ],
+          "auroc": {
+            "human": 1.0,
+            "ai": 1.0,
+            "ai_humanized": 1.0,
+            "ai_vs_human": 1.0
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "n_ai": 8,
+            "n_human": 16
+          },
+          "ece": 0.0
+        }
+      },
+      "robustness": {
+        "ai_original": {
+          "n": 17,
+          "detection": 1.0
+        },
+        "humanized:tool_a": {
+          "n": 12,
+          "detection": 1.0,
+          "recall_as_humanized": 1.0,
+          "missed_as_human": 0.0,
+          "drop_vs_original": 0.0
+        }
+      },
+      "fpr_by_native": {
+        "native": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 17,
+          "fpr_argmax": 0.0
+        },
+        "non_native": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 31,
+          "fpr_argmax": 0.0
+        }
+      },
+      "fpr_non_native_vs_native": {
+        "fpr_a": 0.0,
+        "fpr_b": 0.0,
+        "difference": 0.0,
+        "ratio": null,
+        "fisher_p": 1.0
+      },
+      "fpr_by_language": {
+        "en": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        },
+        "kk": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        },
+        "ru": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        }
+      }
+    },
+    "unseen_note": "unseen = held-out AI texts + human texts of the test split",
+    "unseen": {
+      "n": 238,
+      "macro_f1": 0.9908662765805624,
+      "macro_f1_ci95": [
+        0.9753417464751478,
+        1.0
+      ],
+      "per_class": {
+        "human": {
+          "precision": 0.96,
+          "recall": 1.0,
+          "f1": 0.9795918367346939,
+          "n": 48
+        },
+        "ai": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 46
+        },
+        "ai_humanized": {
+          "precision": 1.0,
+          "recall": 0.9861111111111112,
+          "f1": 0.993006993006993,
+          "n": 144
+        }
+      },
+      "confusion": [
+        [
+          48,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0
+        ],
+        [
+          2,
+          0,
+          142
+        ]
+      ],
+      "auroc": {
+        "human": 0.9973684210526316,
+        "ai": 1.0,
+        "ai_humanized": 0.9930555555555556,
+        "ai_vs_human": 0.9973684210526316
+      },
+      "at_fpr_1pct": {
+        "threshold": 5e-324,
+        "tpr": 0.9947368421052631,
+        "fpr": 0.0,
+        "n_ai": 190,
+        "n_human": 48
+      },
+      "ece": 0.008403357142857115,
+      "by_language": {
+        "en": {
+          "n": 79,
+          "macro_f1": 0.9732999582811849,
+          "macro_f1_ci95": [
+            0.9353138528138528,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 15
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 0.9583333333333334,
+              "f1": 0.9787234042553191,
+              "n": 48
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              15,
+              0
+            ],
+            [
+              2,
+              0,
+              46
+            ]
+          ],
+          "auroc": {
+            "human": 0.9920634920634921,
+            "ai": 1.0,
+            "ai_humanized": 0.9791666666666667,
+            "ai_vs_human": 0.9920634920634921
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 0.9841269841269841,
+            "fpr": 0.0,
+            "n_ai": 63,
+            "n_human": 16
+          },
+          "ece": 0.025316443037974756
+        },
+        "kk": {
+          "n": 78,
+          "macro_f1": 1.0,
+          "macro_f1_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 14
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 48
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              14,
+              0
+            ],
+            [
+              0,
+              0,
+              48
+            ]
+          ],
+          "auroc": {
+            "human": 1.0,
+            "ai": 1.0,
+            "ai_humanized": 1.0,
+            "ai_vs_human": 1.0
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "n_ai": 62,
+            "n_human": 16
+          },
+          "ece": 0.0
+        },
+        "ru": {
+          "n": 81,
+          "macro_f1": 1.0,
+          "macro_f1_ci95": [
+            1.0,
+            1.0
+          ],
+          "per_class": {
+            "human": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16
+            },
+            "ai": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 17
+            },
+            "ai_humanized": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 48
+            }
+          },
+          "confusion": [
+            [
+              16,
+              0,
+              0
+            ],
+            [
+              0,
+              17,
+              0
+            ],
+            [
+              0,
+              0,
+              48
+            ]
+          ],
+          "auroc": {
+            "human": 1.0,
+            "ai": 1.0,
+            "ai_humanized": 1.0,
+            "ai_vs_human": 1.0
+          },
+          "at_fpr_1pct": {
+            "threshold": 5e-324,
+            "tpr": 1.0,
+            "fpr": 0.0,
+            "n_ai": 65,
+            "n_human": 16
+          },
+          "ece": 0.0
+        }
+      },
+      "robustness": {
+        "ai_original": {
+          "n": 46,
+          "detection": 1.0
+        },
+        "humanized:tool_a": {
+          "n": 36,
+          "detection": 1.0,
+          "recall_as_humanized": 0.9722222222222222,
+          "missed_as_human": 0.027777777777777776,
+          "drop_vs_original": 0.0
+        },
+        "humanized:tool_b": {
+          "n": 108,
+          "detection": 0.9907407407407407,
+          "recall_as_humanized": 0.9907407407407407,
+          "missed_as_human": 0.009259259259259259,
+          "drop_vs_original": 0.0092592592592593
+        }
+      },
+      "fpr_by_native": {
+        "native": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 17,
+          "fpr_argmax": 0.0
+        },
+        "non_native": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 31,
+          "fpr_argmax": 0.0
+        }
+      },
+      "fpr_non_native_vs_native": {
+        "fpr_a": 0.0,
+        "fpr_b": 0.0,
+        "difference": 0.0,
+        "ratio": null,
+        "fisher_p": 1.0
+      },
+      "fpr_by_language": {
+        "en": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        },
+        "kk": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        },
+        "ru": {
+          "fpr": 0.0,
+          "false_positives": 0,
+          "n_human": 16,
+          "fpr_argmax": 0.0
+        }
+      }
+    }
+  }
+}
