@@ -1,0 +1,4 @@
+project_id,member_code,rater_id,share_pct,confidence_1to5,main_evidence_used,comment
+P01,Member A,R1,,,"repo history / docs history / demo / own observation",
+P01,Member B,R1,,,,
+P01,Member C,R1,,,,

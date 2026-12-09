@@ -1,0 +1,6 @@
+digraph S { rankdir=LR; graph[fontname="Helvetica",nodesep=0.3,ranksep=0.45,pad=0.2]; node[fontname="Helvetica",fontsize=11,shape=box,style="rounded,filled",fillcolor="#eef3f7",color="#3b6e8f"]; edge[color="#55616e",fontname="Helvetica",fontsize=9];
+ I[label="Instructor"]; A[label="API\nPOST /projects/{id}/collect/github|gdocs"]; G[label="GitHub REST API\ncommits, PR reviews,\nreview comments, issues",fillcolor="#fdf3d8",color="#b58a1b"]; D[label="Google Drive API\nrevisions + text export",fillcolor="#fdf3d8",color="#b58a1b"];
+ M[label="Identity mapping\nlogin / e-mail -> student"]; C[label="Consent check\npurpose = contribution"]; E[label="activity_events\n(PostgreSQL, idempotent)",shape=cylinder]; K[label="Indicators\ncode, docs, review, tasks"]; R[label="Draft contribution report\n+ teacher PDF"];
+ X[label="discarded:\nnon-members, unmapped,\nno consent",fillcolor="#f7e1df",color="#b3261e"];
+ I->A; A->G; A->D; G->M; D->M; M->C[label="member"]; M->X[label="not a member"]; C->E[label="consent"]; C->X[label="no consent"]; E->K[label="GET /contribution"]; K->R; R->I[label="review before release"];
+}
