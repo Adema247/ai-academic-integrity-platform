@@ -6,3 +6,4 @@ data/
 *.db
 .venv/
 node_modules/
+models/

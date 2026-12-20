@@ -7,6 +7,7 @@ os.environ["DATABASE_URL"] = os.getenv("TEST_DATABASE_URL", f"sqlite:///{_tmp}/t
 os.environ["UPLOAD_DIR"] = f"{_tmp}/uploads"
 os.environ["SECRET_KEY"] = "test-secret-key-for-unit-tests-only-32b"
 os.environ["PSEUDONYM_KEY"] = "test-pseudonym"
+os.environ["REFERENCE_CHECK_ONLINE"] = "0"  # no network in tests
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

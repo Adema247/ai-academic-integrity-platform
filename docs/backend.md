@@ -90,12 +90,47 @@ TEST_DATABASE_URL=postgresql+psycopg://user:pass@localhost:5432/aip_test pytest 
 | T-09 release and delivery | report hidden before release and from other students |
 | T-10 role-based access | `test_roles_are_enforced` |
 | T-11 review request | contest created, decided; other students cannot contest |
+| T-03 reference and link checks | `test_references.py`: DOI verified / mismatch / not registered, search match, links reachable / redirect / broken / unreachable, SSRF guard on every redirect hop, DOIs missing from the bibliography |
+| T-04 AI-text estimate in the report | `test_analysis.py`: no model → no score, segmentation, flagged fragments, upload → background analysis → re-analysis → PDF |
 | Collectors and indicators | `test_collect_and_indicators_end_to_end` with recorded API answers |
 | Consent withdrawal and retention | `test_withdrawal_stops_collection_and_erases`, `test_retention_purge` |
 
-## 8. Open items
+## 8. Report analysis: detector and reference checker
+
+After an upload is accepted, a background task fills the draft text report
+(`app/services/analysis.py`); `POST /submissions/{id}/analyze` re-runs it while the report is a draft.
+
+**AI-text estimate** (`app/services/detection.py`). The prose of the report (the reference list,
+captions, URLs and headings are left out) is split into segments of 150–300 words. Each segment is
+classified by the detector from `ml/` into human / AI / AI + humanizer; the document estimate is the
+length-weighted mean. Segments whose AI probability (AI + AI-humanized) reaches
+`DETECTOR_FLAG_THRESHOLD` are listed as highlighted fragments with SHAP reasons. Segment-level output
+matters for humanized text, because humanizers rewrite unevenly. Without a configured model the report
+says `model_not_configured`: the backend never invents a score.
+
+**Reference checker** (`app/services/references.py`).
+
+| Case | Status |
+|---|---|
+| DOI registered in Crossref and its title matches the citation (≥ 60 % of title words) | Verified |
+| DOI registered but belongs to another work | Mismatch |
+| DOI not registered | Not verified |
+| No DOI: Crossref, then OpenAlex bibliographic search, title overlap ≥ 80 % | Verified |
+| Overlap 50–80 % | Partly matching |
+| Nothing found | Not verified (never "fabricated": books and local sources are often missing) |
+| DOI in the text but not in the reference list | Not in bibliography |
+| Link: HTTP < 400 / redirect to another host / ≥ 400 / no answer | Reachable / Redirect / Broken / Not verified |
+| Link to a private, loopback or link-local address (checked on every redirect hop) | Not checked |
+
+Configuration: `DETECTOR_MODEL_PATH`, `ML_PATH`, `DETECTOR_FLAG_THRESHOLD`, `ANALYZE_ON_UPLOAD`,
+`REFERENCE_CHECK_ONLINE` (see `.env.example`). To run with a model: train it
+(`python ml/scripts/train_stylo.py --corpus <corpus> --out models/stylo_xgb`) and start
+`docker compose up --build`; compose mounts `./ml` and `./models` read-only into the API container.
+
+## 9. Open items
 
 - Database migrations with Alembic (currently `create_all` at start-up).
 - Task queue (Celery + Redis) for long batches; uploads are processed inside the request for now.
-- Connecting Ademi's inference service: it fills `payload.analysis` of draft text reports.
+- Training the detector on the real corpus (Ademi); the encoder model can plug in through the same `predict_proba` interface.
+- Evaluating the reference checker on a labelled sample of real reports (precision of each status).
 - Real run of the collectors on the team repository with a token (the cloud environment used for development could not reach api.github.com).

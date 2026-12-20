@@ -18,6 +18,7 @@ This log records which AI tools the team used, for what, and how the output was 
 | Dec 2026 | Claude (Anthropic) | Alina, Ademi | Restructuring the team's pre-defence documents and repository materials into the PA1 format; language editing; drafting tables | PA1 report, sections 1–9 | Reviewed and edited by the team |
 | Dec 2026 | Claude (Anthropic) | Alina | Checking that reference URLs and DOIs resolve | PA1 report, references | Each link opened; one source that could not be verified was dropped |
 | Dec 2026 | Claude (Anthropic) | Alina | Converting the PA1 report into repository documents (`README.md`, `docs/charter.md`, `docs/literature-review.md`, `docs/evidence/survey.md`, this log) | Repository, tag `pa1` | Content taken from the reviewed PA1 report; reviewed by the team in the pull request |
+| Dec 2026 | Claude (Anthropic) | Alina | Drafting the reference and link checker, the connection of the detector to report upload (segment-level estimate, flagged fragments) and their tests | `backend/app/services/references.py`, `detection.py`, `analysis.py`, `backend/tests/test_references.py`, `test_analysis.py` | 26 backend tests pass; code reviewed by Alina in the pull request; end-to-end run with the toy model |
 | _to add_ | _other tools, e.g. ChatGPT, GitHub Copilot_ | | | | |
 
 ## 3. Key prompts
@@ -27,3 +28,4 @@ Short descriptions of the main requests. Add the exact prompt text when it is us
 1. "Restructure our pre-defence documents and repository into the PA1 template: project charter, evidence of relevance, literature review, system comparison, technology comparison, scope and success criteria."
 2. "Check that each reference resolves at its DOI or URL and list the ones that do not."
 3. "Turn the PA1 report into README.md, docs/charter.md, docs/literature-review.md and docs/ai-log.md for the repository, in English, keeping the existing README content that is still accurate."
+4. "Add a reference checker (Crossref, OpenAlex, HTTP links) and connect the detector from ml/ to report upload so that each uploaded report gets a human / AI / AI + humanizer estimate with highlighted fragments; never invent a score when no model is configured."

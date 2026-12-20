@@ -106,7 +106,7 @@ Individual contribution is traceable through commits, pull requests, reviews and
 
 ## 8. Current status (December 2026, PA1)
 
-Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Still to do: corpus collection and real model training, reference checker evaluation, React UI, instructor interviews, H3 data collection, usability sessions and the pilot.
+Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Since PA1: reference and link checker (Crossref, OpenAlex, HTTP) and the connection of the detector to upload: each report gets a segment-level human / AI / AI + humanizer estimate with highlighted fragments. Still to do: corpus collection and real model training, reference checker evaluation, React UI, instructor interviews, H3 data collection, usability sessions and the pilot.
 
 ## 9. Setup and usage
 
