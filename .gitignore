@@ -7,3 +7,4 @@ data/
 .venv/
 node_modules/
 models/
+dist/

@@ -19,6 +19,7 @@ This log records which AI tools the team used, for what, and how the output was 
 | Dec 2026 | Claude (Anthropic) | Alina | Checking that reference URLs and DOIs resolve | PA1 report, references | Each link opened; one source that could not be verified was dropped |
 | Dec 2026 | Claude (Anthropic) | Alina | Converting the PA1 report into repository documents (`README.md`, `docs/charter.md`, `docs/literature-review.md`, `docs/evidence/survey.md`, this log) | Repository, tag `pa1` | Content taken from the reviewed PA1 report; reviewed by the team in the pull request |
 | Dec 2026 | Claude (Anthropic) | Alina | Drafting the reference and link checker, the connection of the detector to report upload (segment-level estimate, flagged fragments) and their tests | `backend/app/services/references.py`, `detection.py`, `analysis.py`, `backend/tests/test_references.py`, `test_analysis.py` | 26 backend tests pass; code reviewed by Alina in the pull request; end-to-end run with the toy model |
+| Dec 2026 | Claude (Anthropic) | Alina | Drafting the React web-interface skeleton (sign-in, upload, report page, release, student view with consent and review request) | `frontend/` | Built with Vite; checked end to end in a browser against the backend with the toy model |
 | _to add_ | _other tools, e.g. ChatGPT, GitHub Copilot_ | | | | |
 
 ## 3. Key prompts

@@ -71,7 +71,7 @@ Language scope: the MVP is English; Russian is exploratory; Kazakh is future wor
 | ML | Multilingual encoder (XLM-R / mDeBERTa-v3) + stylometric XGBoost; SHAP explanations; Binoculars and Fast-DetectGPT as baselines |
 | Parsing | python-docx, PyMuPDF |
 | References | Crossref API, OpenAlex API, HTTP link check |
-| Frontend | React (a static clickable prototype is in `prototype/`) |
+| Frontend | React + Vite (`frontend/`, working skeleton); the earlier static prototype is in `prototype/` |
 | Deployment | Docker Compose, server in Kazakhstan for real data |
 
 Justification of each choice: section 6 of the PA1 report and [docs/architecture.md](docs/architecture.md).
@@ -99,6 +99,7 @@ Individual contribution is traceable through commits, pull requests, reviews and
 | `backend/` | FastAPI backend: API, roles, consent, parsing, collectors, contribution indicators, PDF reports; tests in `backend/tests/` |
 | `ml/` | Corpus pipeline, detectors, evaluation (H1, H2), SHAP; see [ml/README.md](ml/README.md) |
 | `evaluation/` | H3 Kendall τ analysis, SUS script; `SYNTHETIC_*` files are invented demo data, not results |
+| `frontend/` | React web interface: upload, report with flagged fragments, reference checks, release, student view |
 | `prototype/` | Static UI prototype |
 | `templates/` | Consent forms (EN/RU), blind rating form for H3 |
 | `diagrams/` | ER diagram, collection sequence, consent lifecycle |
@@ -106,7 +107,7 @@ Individual contribution is traceable through commits, pull requests, reviews and
 
 ## 8. Current status (December 2026, PA1)
 
-Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Since PA1: reference and link checker (Crossref, OpenAlex, HTTP) and the connection of the detector to upload: each report gets a segment-level human / AI / AI + humanizer estimate with highlighted fragments. Still to do: corpus collection and real model training, reference checker evaluation, React UI, instructor interviews, H3 data collection, usability sessions and the pilot.
+Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Since PA1: reference and link checker (Crossref, OpenAlex, HTTP) and the connection of the detector to upload: each report gets a segment-level human / AI / AI + humanizer estimate with highlighted fragments. A working React skeleton covers upload → analysis → review → release → student view. Still to do: corpus collection and real model training, reference checker evaluation, UI design and contribution screens, instructor interviews, H3 data collection, usability sessions and the pilot.
 
 ## 9. Setup and usage
 
@@ -124,6 +125,8 @@ Backend tests:
 ```bash
 cd backend && pip install -r requirements.txt && pytest -q
 ```
+
+Web interface: `cd frontend && npm install && npm run dev` (http://localhost:5173), see [frontend/README.md](frontend/README.md).
 
 ML pipeline: see [ml/README.md](ml/README.md).
 
