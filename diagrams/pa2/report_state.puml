@@ -1,0 +1,14 @@
+@startuml
+!include _style.puml
+left to right direction
+[*] --> Pending : file accepted (FR-01)
+Pending --> Draft : analysis finished (FR-03 to FR-07)
+Pending --> Draft : analysis failed or\nmodel missing (no score)
+Draft --> Draft : analyse again
+Draft --> Released : instructor releases (FR-09)
+Released --> UnderReview : student requests review (FR-11)
+UnderReview --> Released : request rejected, reason stored
+UnderReview --> Released : request upheld, decision stored
+Released --> [*] : retention period ends or consent withdrawn (FR-17)
+Draft --> [*] : consent withdrawn
+@enduml

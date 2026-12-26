@@ -1,0 +1,28 @@
+@startuml
+!include _style.puml
+left to right direction
+node "Client device" { 
+ artifact "Browser (React bundle)" as B 
+}
+node "Server in Kazakhstan (Docker Compose)" {
+ node "api" { 
+  artifact "FastAPI app + ml/ (read-only mount)" as A 
+ }
+ node "db" { 
+  database "PostgreSQL 16\nvolume pgdata" as D 
+ }
+ node "retention" { 
+  artifact "daily retention job" as R 
+ }
+ folder "volume uploads" as U
+ folder "models/ (read-only)" as M
+}
+cloud "External HTTPS APIs\nCrossref, OpenAlex, GitHub, Google Drive" as X
+B --> A : HTTPS :443 (TLS proxy, planned)
+A --> D : 5432, internal network
+R --> D
+A --> U
+R --> U
+A --> M
+A --> X
+@enduml

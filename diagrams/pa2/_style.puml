@@ -1,0 +1,22 @@
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 14
+skinparam ArrowColor #44546A
+skinparam ArrowFontSize 12
+skinparam rectangle { 
+ BackgroundColor #EEF3F7
+ BorderColor #3B6E8F 
+}
+skinparam component { 
+ BackgroundColor #EEF3F7
+ BorderColor #3B6E8F 
+}
+skinparam database { 
+ BackgroundColor #F4F4F4
+ BorderColor #666666 
+}
+skinparam usecase { 
+ BackgroundColor #EEF3F7
+ BorderColor #3B6E8F 
+}

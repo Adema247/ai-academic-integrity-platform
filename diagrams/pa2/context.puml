@@ -1,0 +1,17 @@
+@startuml
+!include _style.puml
+left to right direction
+actor "Instructor" as I
+actor "Student" as S
+actor "Administrator" as A
+rectangle "**Academic Integrity Platform**\nestimates text origin (EN / RU / KZ),\nchecks references, shows contribution,\ninstructor reviews and releases" as P #D6E4EE
+rectangle "Crossref, OpenAlex\nand cited web pages" as C #FDF3D8
+rectangle "GitHub REST API\nGoogle Drive API" as G #FDF3D8
+rectangle "University SMTP server" as M #FDF3D8
+I --> P : reports (DOCX, PDF, ZIP),\nreview decisions
+S --> P : consent,\nreview requests
+A --> P : users, roles,\nretention
+P --> C : reference entries,\nlinks
+P --> G : read-only activity\n(consented members)
+P --> M : release notice
+@enduml
