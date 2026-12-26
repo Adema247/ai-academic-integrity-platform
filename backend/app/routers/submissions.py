@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import uuid
 
 from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy import select
@@ -20,12 +21,13 @@ router = APIRouter(prefix="/submissions", tags=["submissions"])
 
 
 def _store(data: bytes, sha: str, filename: str) -> str:
+    """One file per submission (random name, no student name on disk). Files are never shared
+    between submissions, so erasing one student's data cannot delete another student's file."""
     os.makedirs(settings.upload_dir, exist_ok=True)
     ext = filename.rsplit(".", 1)[-1].lower()
-    path = os.path.join(settings.upload_dir, f"{sha}.{ext}")  # no student name on disk
-    if not os.path.exists(path):
-        with open(path, "wb") as f:
-            f.write(data)
+    path = os.path.join(settings.upload_dir, f"{uuid.uuid4().hex}.{ext}")
+    with open(path, "wb") as f:
+        f.write(data)
     return path
 
 

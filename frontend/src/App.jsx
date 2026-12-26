@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { api, getToken, setToken } from "./api.js";
 
 const CLASSES = ["Human-written", "AI-generated", "AI + humanizer"];
+const LANGS = { en: "English", ru: "Русский", kk: "Қазақша" };
 const OK = new Set(["Verified", "OK", "Reachable"]);
 const WARN = new Set(["Not verified", "Partly matching", "Redirect", "Not checked", "Warning"]);
 const ANALYSIS_TEXT = {
@@ -15,6 +16,22 @@ const ANALYSIS_TEXT = {
 function Pill({ status }) {
   const cls = OK.has(status) ? "g" : WARN.has(status) ? "y" : "r";
   return <span className={`pill ${cls}`}>{status}</span>;
+}
+
+function Headline({ p }) {
+  if (!p.probs) return null;
+  const ai = p.probs[1] + p.probs[2];
+  return (
+    <div className="headline">
+      <div className={`big ${ai >= 50 ? "hot" : ""}`}>
+        <span>{ai}%</span>AI-written text
+        <small>{p.probs[2]}% of it looks humanized</small>
+      </div>
+      <div className="big human">
+        <span>{p.probs[0]}%</span>Human-written text
+      </div>
+    </div>
+  );
 }
 
 function Probs({ probs }) {
@@ -48,6 +65,10 @@ function Login({ onDone }) {
   const [password, setPassword] = useState("");
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  const [meta, setMeta] = useState(null);
+  useEffect(() => {
+    api.meta().then(setMeta).catch(() => {});
+  }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -88,6 +109,16 @@ function Login({ onDone }) {
         </p>
       </form>
       <p className="note">Instructor accounts are created by the administrator.</p>
+      {meta?.demo_login && (
+        <div className="demo">
+          <b>Demo mode.</b> Teacher: {meta.demo_login.email} / {meta.demo_login.password}<br />
+          Student: {meta.demo_login.student_email} / {meta.demo_login.password}{" "}
+          <button type="button" onClick={() => { setMode("login"); setEmail(meta.demo_login.email); setPassword(meta.demo_login.password); }}>
+            Fill in teacher login
+          </button>
+        </div>
+      )}
+      {meta && !meta.detector && <p className="err">No detector model is loaded on this server.</p>}
     </div>
   );
 }
@@ -96,6 +127,9 @@ function Login({ onDone }) {
 function Upload({ students, onUploaded }) {
   const [file, setFile] = useState(null);
   const [studentId, setStudentId] = useState("");
+  useEffect(() => {
+    if (!studentId && students.length) setStudentId(String(students[0].id));
+  }, [students, studentId]);
   const [result, setResult] = useState(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
@@ -121,8 +155,8 @@ function Upload({ students, onUploaded }) {
     <div className="card">
       <h3>Upload a student report</h3>
       <form onSubmit={submit}>
-        <label>File (DOCX or PDF; a ZIP for a batch, files named after students)</label>
-        <input type="file" accept=".docx,.pdf,.zip" required onChange={(e) => setFile(e.target.files[0] || null)} />
+        <label>File: DOCX, PDF or TXT in English, Russian or Kazakh (or a ZIP batch with files named after students)</label>
+        <input type="file" accept=".docx,.pdf,.txt,.zip" required onChange={(e) => setFile(e.target.files[0] || null)} />
         {!isZip && (
           <>
             <label>Student</label>
@@ -164,7 +198,7 @@ function ReportList({ reports, names, onOpen, staff }) {
     <table>
       <thead>
         <tr>
-          {staff && <th>Student</th>}<th>File</th><th>Lang</th><th>Human / AI / AI+hum.</th>
+          {staff && <th>Student</th>}<th>File</th><th>Language</th><th>AI-text estimate (human / AI / AI+hum.)</th>
           <th>Issues in references and links</th><th>Status</th><th />
         </tr>
       </thead>
@@ -175,8 +209,8 @@ function ReportList({ reports, names, onOpen, staff }) {
             <tr key={r.id}>
               {staff && <td>{names[r.student_id] || r.student_id}</td>}
               <td>{p.file}</td>
-              <td>{p.lang}</td>
-              <td>{p.probs ? p.probs.map((x) => `${x}%`).join(" / ") : ANALYSIS_TEXT[p.analysis] || p.analysis}</td>
+              <td>{LANGS[p.lang] || p.lang}</td>
+              <td>{p.probs ? <><b>AI {p.probs[1] + p.probs[2]}%</b> · human {p.probs[0]}% <span className="note">({p.probs.map((x) => `${x}%`).join(" / ")})</span></> : ANALYSIS_TEXT[p.analysis] || p.analysis}</td>
               <td>{p.refs || p.links ? issues(p) : "–"}</td>
               <td><span className={`pill ${r.status === "released" ? "g" : ""}`}>{r.status === "released" ? "Released" : "Draft, not visible to student"}</span></td>
               <td><button onClick={() => onOpen(r.id)}>Open</button></td>
@@ -218,7 +252,7 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
   }, [load]);
   // background analysis: refresh while it is pending
   useEffect(() => {
-    if (r?.payload?.analysis !== "pending") return;
+    if (r?.payload?.analysis !== "pending" && r?.payload?.checks !== "pending") return;
     const t = setTimeout(load, 3000);
     return () => clearTimeout(t);
   }, [r, load]);
@@ -242,7 +276,7 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
     <div>
       <p><button onClick={onBack}>← All reports</button></p>
       <h2>
-        {name ? `${name} — ` : ""}{p.file} <small>({p.lang}) · {r.status === "released" ? "released" : "draft"}</small>
+        {name ? `${name} — ` : ""}{p.file} <small>({LANGS[p.lang] || p.lang}) · {r.status === "released" ? "released" : "draft"}</small>
       </h2>
       <div className="grid">
         <div>
@@ -277,7 +311,8 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
           </div>
           <div className="card">
             <h3>B. References and links</h3>
-            {!p.refs && !p.links && <p className="note">Not checked yet.</p>}
+            {p.checks === "pending" && <p className="note">Checking references and links…</p>}
+            {!p.refs && !p.links && p.checks !== "pending" && <p className="note">Not checked yet.</p>}
             <CheckTable title="References" rows={p.refs} />
             <CheckTable title="Links and DOIs" rows={p.links} />
           </div>
@@ -285,6 +320,7 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
         <div>
           <div className="card">
             <h3>Estimate for the whole report</h3>
+            <Headline p={p} />
             <Probs probs={p.probs} />
             <p className="note">{p.analysis_note || "An estimate, not proof. The instructor decides."}</p>
           </div>
@@ -395,7 +431,7 @@ export default function App() {
   }, [refresh]);
   // reports analysed in the background: refresh the list until none is pending
   useEffect(() => {
-    if (open || !reports.some((r) => r.payload?.analysis === "pending")) return;
+    if (open || !reports.some((r) => r.payload?.analysis === "pending" || r.payload?.checks === "pending")) return;
     const t = setTimeout(refresh, 3000);
     return () => clearTimeout(t);
   }, [reports, open, refresh]);

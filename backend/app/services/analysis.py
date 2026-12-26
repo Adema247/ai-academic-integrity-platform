@@ -38,10 +38,14 @@ def analyze_submission(db: Session, sub: Submission, *, detector=None,
         return report
 
     payload.update(analyze_text(ex.paragraphs, sub.language or "en", detector=detector))
+    payload["checks"] = "pending"
+    report.payload = dict(payload)
+    db.commit()  # the AI estimate is visible while the slower reference checks run
     if checker is None and not settings.reference_check_online:
         payload.update(not_checked(ex.references, ex.links, "Online checks are disabled on this server"))
     else:
         payload.update((checker or ReferenceChecker()).check(ex.references, ex.links, ex.dois))
+    payload["checks"] = "done"
     payload["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     report.payload = payload  # new object, so SQLAlchemy sees the JSON change
     db.commit()

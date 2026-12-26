@@ -100,37 +100,53 @@ def segment(paragraphs: list[str]) -> list[Segment]:
 
 @lru_cache(maxsize=1)
 def load_detector():
-    """Return the configured detector or None. Cached: the model is loaded once per process."""
+    """Return the configured detector or None. Cached: the model is loaded once per process.
+
+    The file is either an object with predict_proba (e.g. aip_ml EnsembleDetector saved with
+    joblib) or the dict written by StyloXGB.save."""
     path = settings.detector_model_path
     if not path:
         return None
     if settings.ml_path and settings.ml_path not in sys.path:
         sys.path.insert(0, settings.ml_path)
-    try:
-        from aip_ml.models.stylo_xgb import StyloXGB
-    except ImportError as e:
-        log.error("DETECTOR_MODEL_PATH is set but aip_ml cannot be imported: %s", e)
-        return None
     if not os.path.exists(path):
         log.error("Detector model file not found: %s", path)
         return None
-    return StyloXGB.load(path)
+    try:
+        import joblib
+        obj = joblib.load(path)
+        if isinstance(obj, dict) and "model" in obj:
+            from aip_ml.models.stylo_xgb import StyloXGB
+            return StyloXGB.load(path)
+        if hasattr(obj, "predict_proba"):
+            return obj
+        log.error("Unknown detector file format: %s", path)
+    except Exception as e:  # missing aip_ml / incompatible library versions
+        log.error("Cannot load detector %s: %s", path, e)
+    return None
 
 
-def _explain(detector, texts: list[str], langs: list[str]) -> list[dict] | None:
-    """SHAP reasons for flagged segments, if the detector is the stylometric model."""
+def _explain(detector, texts: list[str], langs: list[str]) -> list[list[str]]:
+    """Plain-language reasons for flagged segments, when the detector can give them."""
+    if hasattr(detector, "explain"):
+        try:
+            return [detector.explain(t, l) for t, l in zip(texts, langs)]
+        except Exception as e:
+            log.warning("Explanation failed: %s", e)
+            return [[] for _ in texts]
     try:
         from aip_ml.explain import explain_texts
         from aip_ml.models.stylo_xgb import StyloXGB
     except ImportError:
-        return None
+        return [[] for _ in texts]
     if not isinstance(detector, StyloXGB):
-        return None
+        return [[] for _ in texts]
     try:
-        return explain_texts(detector, texts, langs, top_k=3)
+        return [[f"{r['text']} ({r['direction']})" for r in e["reasons"]]
+                for e in explain_texts(detector, texts, langs, top_k=3)]
     except Exception as e:  # shap missing or incompatible: report without reasons
         log.warning("SHAP explanation failed: %s", e)
-        return None
+        return [[] for _ in texts]
 
 
 def analyze_text(paragraphs: list[str], lang: str, detector=None,
@@ -155,14 +171,14 @@ def analyze_text(paragraphs: list[str], lang: str, detector=None,
     weights = [s.words for s in segs]
     doc = [sum(p[k] * w for p, w in zip(probs, weights)) / sum(weights) for k in range(3)]
     flagged = [i for i, p in enumerate(probs) if p[1] + p[2] >= threshold]
-    reasons = _explain(detector, [texts[i] for i in flagged], [langs[i] for i in flagged]) or []
+    reasons = _explain(detector, [texts[i] for i in flagged], [langs[i] for i in flagged])
     fragments = []
     for j, i in enumerate(flagged):
         p = probs[i]
         cls = 2 if p[1] >= p[2] else 3  # 1-based index into CLASS_NAMES of the PDF report
         why = f"AI {p[1]:.0%}, AI+humanizer {p[2]:.0%}"
-        if j < len(reasons) and reasons[j].get("reasons"):
-            why += "; " + "; ".join(r["text"] + f" ({r['direction']})" for r in reasons[j]["reasons"])
+        if j < len(reasons) and reasons[j]:
+            why += "; " + "; ".join(reasons[j])
         fragments.append([texts[i], cls, why])
     pct = [round(100 * x) for x in doc]
     pct[pct.index(max(pct))] += 100 - sum(pct)  # rounding: make the three add up to 100
@@ -173,7 +189,9 @@ def analyze_text(paragraphs: list[str], lang: str, detector=None,
         "segments": [{"words": s.words, "probs": [round(x, 4) for x in p]} for s, p in zip(segs, probs)],
         "fragments": fragments,
         "flag_threshold": threshold,
-        "model": type(detector).__name__,
+        "model": getattr(detector, "version", type(detector).__name__),
+        "ai_total": pct[1] + pct[2],
+        "human_total": pct[0],
         "analysis_note": "Estimate of the origin of the text, not proof. Academic and non-native "
                          "writing can look similar to AI text; the instructor decides.",
     }

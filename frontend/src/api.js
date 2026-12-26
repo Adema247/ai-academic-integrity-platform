@@ -45,6 +45,7 @@ export const api = {
   register: (email, full_name, password) =>
     request("/auth/register", { method: "POST", body: { email, full_name, password } }),
   me: () => request("/auth/me"),
+  meta: () => request("/meta"),
   users: () => request("/users"),
   upload(file, studentId) {
     const form = new FormData();

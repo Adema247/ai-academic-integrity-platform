@@ -1,0 +1,32 @@
+{
+  "version": "synthetic_v1",
+  "generator": "aip_ml/synth.py",
+  "seed": 7,
+  "n_per_topic": 40,
+  "holdout_generators": [
+    "gen_z"
+  ],
+  "holdout_humanizers": [
+    "tool_c"
+  ],
+  "generated": 2160,
+  "near_duplicates_removed": 1,
+  "files": {
+    "train": {
+      "n": 1127,
+      "sha256": "4ba820e7fa01d965ab2332350161f6d8cd08541e2e5e0d7aa04f197e9f2f69f8"
+    },
+    "dev": {
+      "n": 162,
+      "sha256": "10677308d0c345f0a7f4a155e3b4f6423cf10ba8618c5ecd8cdbe610566bf603"
+    },
+    "test": {
+      "n": 402,
+      "sha256": "59daa6601336866bd08a95215e69bea05950a85ae9a8f8db916e859cd2f4fc6a"
+    },
+    "unseen": {
+      "n": 468,
+      "sha256": "8c552b631dd47ee6113aa1ca62690bfc6b8d7a7ff5bd176ccf534f9f36f223ae"
+    }
+  }
+}

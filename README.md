@@ -59,7 +59,7 @@ Measurable objectives O1–O10 and success criteria SC1–SC9 are in [docs/chart
 - Automatic disciplinary decisions or grades.
 - LMS (Moodle) plug-ins; full Kazakh-language model (future work).
 
-Language scope: the MVP is English; Russian is exploratory; Kazakh is future work. This choice is to be confirmed with the supervisor.
+Language scope: the platform accepts English, Russian and Kazakh reports, and the current detector is trained on a synthetic corpus in all three languages. Training on real texts started with English (PA1 plan); the final language scope is to be confirmed with the supervisor.
 
 ## 5. Technologies
 
@@ -110,6 +110,10 @@ Individual contribution is traceable through commits, pull requests, reviews and
 Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Since PA1: reference and link checker (Crossref, OpenAlex, HTTP) and the connection of the detector to upload: each report gets a segment-level human / AI / AI + humanizer estimate with highlighted fragments. A working React skeleton covers upload → analysis → review → release → student view. Still to do: corpus collection and real model training, reference checker evaluation, UI design and contribution screens, instructor interviews, H3 data collection, usability sessions and the pilot.
 
 ## 9. Setup and usage
+
+**Quick local run (Windows, macOS, Linux; no Docker):** install Python 3.12+, then double-click `start.bat` (Windows) or run `./start.sh`. It installs the libraries on first start, opens http://localhost:8000 and creates demo accounts (`teacher@demo.local` / `demo12345`). Sample reports in EN/RU/KZ are in `samples/`. The detector file `models/detector.joblib` is produced by `python ml/scripts/train_synthetic.py --out ml/runs/synthetic_v1 --model-out models/detector.joblib` (synthetic data, see [docs/detector-results-synthetic.md](docs/detector-results-synthetic.md)).
+
+**Docker (pilot server):**
 
 Requirements: Docker with Docker Compose.
 

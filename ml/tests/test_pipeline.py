@@ -120,3 +120,19 @@ def test_end_to_end_scripts(tmp_path):
     assert "stylo_xgb" in res and "robustness" in res["stylo_xgb"]["test"]
     assert "fpr_non_native_vs_native" in res["stylo_xgb"]["test"]
     assert "| stylo_xgb | test |" in out.stdout
+
+
+def test_synthetic_corpus_valid_and_humanizers_change_text():
+    import random
+
+    from aip_ml.corpus import validate
+    from aip_ml.synth import ai_text, humanize, synthetic_corpus
+    recs = synthetic_corpus(n_per_topic=2, seed=3)
+    assert not [e for r in recs for e in validate(r)]
+    assert {r.lang for r in recs} == {"en", "ru", "kk"}
+    assert {r.label for r in recs} == {"human", "ai", "ai_humanized"}
+    rnd = random.Random(0)
+    for lang in ("en", "ru", "kk"):
+        src = ai_text(rnd, lang, "networks", "gen_x", 200)
+        for tool in ("tool_a", "tool_b", "tool_c"):
+            assert humanize(rnd, src, lang, tool) != src
