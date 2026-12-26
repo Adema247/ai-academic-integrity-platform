@@ -1,0 +1,36 @@
+@startuml
+!include _style.puml
+skinparam nodesep 25
+skinparam ranksep 22
+component "Web UI\nReact + Vite" as UI
+rectangle "API container (FastAPI)" as API #FFFFFF {
+ component "Auth and roles\nrouters/auth, users" as AU
+ component "Submissions\nand parsing" as SU
+ component "Analysis\norchestrator" as AN
+ component "Detector adapter\npredict_proba()" as DE
+ component "Reference and\nlink checker" as RE
+ component "Reports, review,\ncontest, PDF" as RP
+ component "Collectors and\nindicators" as CO
+ component "Privacy: consent,\nretention, audit" as PR
+}
+component "ml/ package\nstylometry + n-grams,\nencoder (planned),\ncalibration, SHAP" as ML #E3F1E3
+database "PostgreSQL 16" as DB
+database "File store\n(random names)" as FS
+component "Crossref\nOpenAlex\ncited links" as X1 #FDF3D8
+component "GitHub\nGoogle Drive" as X2 #FDF3D8
+UI --> AU : JWT
+UI --> SU : REST / JSON
+UI --> RP
+UI --> CO
+SU --> PR : has_consent()
+CO -left-> PR
+SU -left-> FS
+SU --> AN : background task
+AN --> DE
+AN --> RE
+AN --> RP : draft payload
+DE --> ML
+RE --> X1 : HTTPS, SSRF guard
+CO --> X2 : read-only token
+API --> DB : SQLAlchemy
+@enduml

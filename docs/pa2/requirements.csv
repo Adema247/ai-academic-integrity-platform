@@ -1,0 +1,27 @@
+﻿ID,Requirement,User story,Priority,Acceptance criterion,Test,Work item,Status
+FR-01,"The system shall accept reports as DOCX, PDF or a ZIP batch",As an instructor I upload a batch once instead of opening every report,Must,Valid files are accepted and mapped to a student; a corrupt or unsupported file gets a per-file error and does not stop the batch,T-01,AIP-5,Done
+FR-02,"The system shall extract text, references, links and DOIs",As an instructor I see what the system read from the file,Must,"On 20 or more reports, at least 90% of references match a hand-made key",T-02,WP-08,"Done, key pending"
+FR-03,The system shall verify references in Crossref and OpenAlex,As an instructor I see which sources could not be confirmed,Must,"Every reference gets one status: Verified, Partly matching, Mismatch, Not verified or Not checked; the word “fabricated” is never used",T-03,WP-08,In review
+FR-04,The system shall check links,As an instructor I see dead links without clicking them,Must,"Each link is Reachable, Redirect, Broken or Not verified; private addresses are never requested",T-03,WP-08,In review
+FR-05,"The system shall estimate the share of human, AI and AI + humanizer text",As an instructor I see an estimate for the whole report,Must,"Three shares that add up to 100% for a text of 80 words or more; below that “too short”; without a model, no score",T-04,"WP-03, WP-07","In review, synthetic model"
+FR-06,The system shall highlight suspicious segments and give reasons,As an instructor I can check why a fragment is flagged,Must,Every segment above the threshold is listed with its score and up to 3 plain-language reasons,T-04,WP-03,"In review, synthetic model"
+FR-07,"The system shall support English, Russian and Kazakh (CR-01)",As an instructor I get a fair result for a report in any of the three languages,Must,Language is detected per report; each language has its own threshold and its own published error rates,T-12,"WP-03, WP-07",Partly
+FR-08,The system shall create one PDF report per student,As an instructor I can file or print the result,Must,"The PDF opens, shows estimate, evidence and limitation note, and prints Kazakh letters correctly",T-08,WP-11,Done
+FR-09,The system shall let an instructor review and release a report,As an instructor I decide what reaches the student,Must,A report is a draft until an instructor releases it; the release is written to the audit log,T-09,WP-11,Done
+FR-10,The system shall show a student only their own released reports,As a student I can read my own result and nobody else’s,Must,Another student’s or an unreleased report returns 404,T-09,WP-11,Done
+FR-11,The system shall let a student request a review,As a student I can contest a result,Should,The request is stored; the instructor’s decision and reason are visible to the student,T-11,WP-11,In review
+FR-12,The system shall authenticate users and enforce roles,As an administrator I control who sees what,Must,"Student, instructor and admin rights are enforced on every endpoint",T-10,AIP-5,Done
+FR-13,The system shall ask for consent for each purpose,As a student I choose what my data are used for,Must,Upload and collection are refused without an active consent for that purpose,T-13,AIP-7,Done
+FR-14,The system shall compute contribution indicators from GitHub,As an instructor I prepare a fair talk about team work,Should,"Indicators, evidence and a limitation note for each consented member; re-running does not duplicate events",T-15,WP-12,"Done, no live run"
+FR-15,The system shall collect Google Docs revisions,As an instructor I also see writing work,Could,Words are credited to the revision author,T-16,WP-12,"Done, no live run"
+FR-16,The system shall create a teacher summary for a team,As an instructor I get one page per team,Should,One PDF per project with shares and evidence,T-08,AIP-8,Done
+FR-17,"The system shall support withdrawal, export and retention",As a student I can take my consent back,Must,Withdrawal stops processing and erases the data of that purpose; expired data are purged daily,T-14,AIP-7,Done
+NFR-01,Usability,,Must,"SUS ≥ 68 and ≥ 80% of tasks done without help, 3–5 instructors",T-20,,
+NFR-02,Security,,Must,Passwords stored as PBKDF2 hashes; all data endpoints need a token; no secrets in the repository,T-10,,
+NFR-03,Privacy,,Must,"Consent before processing, storage on a server in Kazakhstan, pseudonyms in research data","T-13, T-14",,
+NFR-04,Reliability,,Must,"If Crossref, OpenAlex or the model is unavailable, the report still opens and says so","T-03, T-04",,
+NFR-05,Performance,,Must,"20 reports of about 3,000 words analysed in ≤ 10 min; the page stays usable",T-17,,
+NFR-06,Transparency,,Must,"Every result page and PDF says that it is an estimate, not proof",T-08,,
+NFR-07,Detection quality,,Must,"Macro-F1 ≥ 0.80 EN, ≥ 0.75 RU, ≥ 0.70 KZ on the test split",T-19,,
+NFR-08,Low false accusations,,Must,Actual FPR ≤ 2% per language and for non-native writers; detection drop after a humanizer ≤ 15 pp,T-19,,
+NFR-09,Deployability,,Must,A clean clone starts with one documented command,T-18,,

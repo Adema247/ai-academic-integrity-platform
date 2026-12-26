@@ -1,0 +1,32 @@
+﻿ID,Title,Description and acceptance criterion,Assignee,Priority,Story points (estimate),Expected hours (estimate),Sprint (finish),Weeks,Depends on,Status,FR / NFR,Date from Git,Evidence,AI help,Board task (entered 26 Dec 2026)
+H-01,"Requirements, architecture, test plan, risk register for pre-defence 1",Finished before PA2; not estimated at the time,"Ademi, Alina",Must,,,,,,Done,–,2026-10-24,"commits 74cb7dd, 910f164, 2b556b5, 8b330a6, d77d433",,covered by AIP-1 to AIP-7 (October)
+H-02,Static UI prototype,Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,–,2026-10-24,PR #1,,covered by AIP-1 to AIP-7 (October)
+H-03,"FastAPI + PostgreSQL backend: roles, upload, parsing, collectors, PDF",Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,"FR-01, FR-02, FR-08 to FR-16",2026-12-08,"PR #2, commit 5a92868",,AIP-9
+H-04,"Consent, withdrawal, retention; privacy analysis (RK law)",Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,"FR-13, FR-17, NFR-03",2026-12-08,"PR #2, commit c164b46",,AIP-10
+H-05,Contribution indicators and H3 analysis script,Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,"FR-14, FR-15",2026-12-08,"PR #2, commit b56bd84",,AIP-11
+H-06,Teacher report and usability protocol,Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,"FR-16, NFR-01",2026-12-08,"PR #2, commit c990e3a",,AIP-12
+H-07,"Corpus schema, deduplication, group splits, generation script",Finished before PA2; not estimated at the time,Ademi,Must,,,,,,Done,"FR-05, NFR-07",2026-12-09,"PR #3, commit 2aac732",,AIP-13
+H-08,"Stylometric XGBoost, zero-shot and encoder code, metrics",Finished before PA2; not estimated at the time,Ademi,Must,,,,,,Done,"FR-05, NFR-07",2026-12-09,"PR #3, commit 581d10d",,AIP-14
+H-09,Robustness and native / non-native evaluation code,Finished before PA2; not estimated at the time,Ademi,Must,,,,,,Done,NFR-08,2026-12-09,"PR #3, commit 95fe8b3",,AIP-15
+H-10,"SHAP explanations, ML pipeline documentation",Finished before PA2; not estimated at the time,Ademi,Must,,,,,,Done,FR-06,2026-12-09,"PR #3, commit dd71703",,AIP-16
+H-11,"PA1 documents: charter, literature review, survey, AI log",Finished before PA2; not estimated at the time,Alina,Must,,,,,,Done,–,2026-12-20,"PR #4, commit de20b9d",drafted with Claude (commit author),AIP-17
+H-12,Reference and link checker; detector connected to upload,Accepted when PR #5 is reviewed and merged,Alina,Must,,,,,,In review,FR-03 to FR-06,2026-12-20,"PR #5 (open), commit 6da39b2",drafted with Claude (commit author),AIP-18
+H-13,React interface skeleton for the upload-to-report flow,Accepted when PR #5 is reviewed and merged,Alina,Must,,,,,,In review,"FR-01, FR-09 to FR-11",2026-12-21,"PR #5 (open), commit 19aa4d5",drafted with Claude (commit author),AIP-19
+H-14,"Synthetic EN / RU / KZ corpus, first trained detector (stylometry + n-grams), local start script",Accepted when PR #5 is reviewed and merged,Alina,Must,,,,,,In review,"FR-05 to FR-07, NFR-09",2026-12-26,"PR #5 (open), commit 6417109",drafted with Claude (commit author),AIP-36
+WP-01,"Merge open work, CI that runs all tests on every pull request",Done when: CI is green on main,Alina,Critical,2,5.3,W5,W5,–,To do,NFR-04,,,,AIP-8
+WP-02,"Trilingual synthetic corpus v0 (EN, RU, KZ)",Done when: Data card; leakage check passes,Ademi,Critical,5,10.7,W5,W5,–,In review,"FR-05, FR-07",,,"first version in PR #5 (H-14), made with Claude at Alina's request",AIP-20
+WP-03,"Detector v0 with per-language thresholds, shown in the UI","Done when: T-04, T-12 pass",Ademi,Critical,5,10.7,W6,"W5, W6",WP-02,In progress,FR-05 to FR-07,,,draft being made with Claude at Alina's request,AIP-21
+WP-04,Collect human texts with consent or open licence,"Done when: ≥ 300 texts for EN and RU, ≥ 150 for KZ","Alina, Ademi",Critical,8,17.3,W7,"W5, W6, W7",–,To do,"NFR-07, NFR-08",,,,AIP-22
+WP-05,"Generate AI and humanized texts, freeze corpus v1",Done when: Manifest with SHA-256; one generator and one humanizer held out,Ademi,Critical,5,14.7,W7,"W6, W7",WP-04,To do,"NFR-07, NFR-08",,,,AIP-23
+WP-06,"Baselines: TF-IDF + LR, Binoculars, Fast-DetectGPT",Done when: Predictions stored in the common CSV format,Ademi,Critical,5,10.7,W8,"W7, W8",WP-05,To do,NFR-07,,,,AIP-24
+WP-07,"Encoder, calibration, H1 and H2 evaluation per language",Done when: T-19 report for each language,Ademi,Critical,8,21.3,W9,"W8, W9","WP-05, WP-06",To do,"NFR-07, NFR-08",,,,AIP-25
+WP-08,Reference checker test set (≥ 100 items) and tuning,Done when: ≥ 90% correct statuses,Alina,Major,5,11.5,W7,"W6, W7",WP-01,To do,FR-02 to FR-04,,,,AIP-26
+WP-09,Batch timing and restart recovery of analysis jobs,Done when: T-17 passes; no report stuck in “pending”,Alina,Major,3,7.5,W7,W7,WP-01,To do,NFR-05,,,,AIP-27
+WP-10,Interviews with 3–5 instructors,Done when: Notes in docs/evidence/interviews.md,Alina,Normal,3,6.3,W6,"W5, W6",–,To do,NFR-01,,,,AIP-28
+WP-11,"UI: review, contest and contribution screens, RU / KZ labels",Done when: Demo scenarios UC1–UC7 work in the UI,Ademi,Critical,5,13.7,W9,"W6, W7, W8, W9",WP-03,To do,FR-08 to FR-11,,,,AIP-29
+WP-12,"Live GitHub run, H3 data and analysis","Done when: τ_b with 95% CI, or a documented shortfall",Alina,Normal,8,19.3,W8,"W6, W7, W8",WP-01,To do,"FR-14, FR-15",,,,AIP-30
+WP-13,"Migrations, TLS proxy, security check","Done when: Checklist closed; T-10, T-13, T-14 pass",Alina,Major,3,8.5,W8,W8,WP-01,To do,"NFR-02, NFR-03",,,,AIP-31
+WP-14,Deployment on a server in Kazakhstan,Done when: T-18 passes on a second computer,Alina,Major,3,6.5,W9,"W8, W9",WP-13,To do,NFR-09,,,,AIP-32
+WP-15,"Usability sessions, pilot batch of 20 reports, fixes","Done when: SUS and task log; T-17, T-20","Alina, Ademi",Critical,8,19.0,W9,W9,"WP-07, WP-11, WP-14",To do,"NFR-01, NFR-05",,,,AIP-33
+WP-16,MTR: demo and progress report,Done when: Tag mtr,"Alina, Ademi",Critical,3,8.2,W5,W5,WP-03 (first version),In progress,–,,,draft being made with Claude,AIP-34
+WP-17,"Final report, documentation, defence rehearsal",Done when: Final tag; all links and numbers checked,"Alina, Ademi",Critical,8,24.7,W10,"W9, W10",WP-15,To do,–,,,,AIP-35

@@ -1,0 +1,30 @@
+@startuml
+!include _style.puml
+left to right direction
+actor Instructor as I
+actor Administrator as A
+actor Student as S
+rectangle "Academic Integrity Platform" #FFFFFF {
+ usecase "UC1 Upload reports\n(FR-01, FR-02)" as U1
+ usecase "Estimate text origin\n(FR-05 to FR-07)" as U2
+ usecase "Check references and links\n(FR-03, FR-04)" as U3
+ usecase "UC2 Review and release report\n(FR-08, FR-09)" as U4
+ usecase "UC3 Decide on a review request\n(FR-11)" as U5
+ usecase "UC4 View team contribution\n(FR-14 to FR-16)" as U6
+ usecase "UC5 Give or withdraw consent\n(FR-13, FR-17)" as U7
+ usecase "UC6 Read own released report\n(FR-10)" as U8
+ usecase "UC7 Request a review\n(FR-11)" as U9
+ usecase "UC8 Manage users and roles\n(FR-12)" as U10
+}
+I --> U1
+I --> U4
+I --> U5
+I --> U6
+A --> U10
+U1 ..> U2 : <<include>>
+U1 ..> U3 : <<include>>
+U7 <-- S
+U8 <-- S
+U9 <-- S
+U9 ..> U8 : <<extend>>
+@enduml

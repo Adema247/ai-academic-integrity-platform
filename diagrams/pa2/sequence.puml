@@ -1,0 +1,40 @@
+@startuml
+!include _style.puml
+skinparam defaultFontSize 17
+skinparam sequenceArrowFontSize 15
+skinparam ParticipantPadding 0
+skinparam sequence { 
+ ParticipantBackgroundColor #EEF3F7
+ ParticipantBorderColor #3B6E8F
+ LifeLineBorderColor #888888 
+}
+hide footbox
+actor Instructor as I
+participant "Web UI" as W
+participant "API" as A
+participant "Analysis task" as T
+participant "Detector" as D
+participant "Crossref / OpenAlex" as C
+database "PostgreSQL" as P
+actor Student as S
+I -> W : choose ZIP / DOCX / PDF
+W -> A : POST /submissions
+A -> P : consent for text_analysis?
+alt no active consent or unreadable file
+ A --> W : file rejected, reason shown
+else accepted
+ A -> P : save submission + draft report
+ A --> W : 201, result per file
+ A -> T : start in background
+ T -> D : segments of 150-300 words, language
+ D --> T : P(human, AI, AI + humanizer), reasons
+ T -> C : DOI, title, link lookup
+ C --> T : metadata or no answer (status "Not checked")
+ T -> P : update draft report
+end
+I -> W : read evidence, release
+W -> A : POST /reports/{id}/release
+A -> P : status = released, audit record
+A --> S : notice; report is now visible
+S -> A : optional: request a review
+@enduml
