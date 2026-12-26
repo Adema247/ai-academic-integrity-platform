@@ -30,3 +30,4 @@ input:not([type=checkbox]),textarea,select{width:100%;padding:7px;border:1px sol
 .big span{display:block;font-size:30px;font-weight:700;line-height:1.1}.big small{display:block;color:var(--m);font-size:11px;margin-top:2px}
 .big.hot{background:rgba(194,65,12,.13)}.big.hot span{color:var(--hot)}.big.human span{color:#2f855a}
 .demo{margin-top:12px;padding:10px;border-radius:8px;background:rgba(59,110,143,.12);font-size:13px}.demo button{margin-top:6px}
+.contest{border-top:1px solid var(--b);padding-top:6px}.contest:first-of-type{border-top:none}

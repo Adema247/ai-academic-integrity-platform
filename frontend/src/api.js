@@ -57,6 +57,8 @@ export const api = {
   report: (id) => request(`/reports/${id}`),
   analyze: (submissionId) => request(`/submissions/${submissionId}/analyze`, { method: "POST" }),
   release: (id) => request(`/reports/${id}/release`, { method: "POST" }),
+  contests: (reportId) => request(`/contests?report_id=${reportId}`),
+  decide: (id, status, decision) => request(`/contests/${id}/decide`, { method: "POST", body: { status, decision } }),
   contest: (id, message) => request(`/reports/${id}/contest`, { method: "POST", body: { message } }),
   purposes: () => request("/privacy/purposes"),
   consents: () => request("/privacy/consents"),

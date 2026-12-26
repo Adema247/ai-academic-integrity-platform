@@ -51,4 +51,11 @@ Weight of the stylometric branch in the ensemble: 0.5 (chosen on dev; dev macro-
 | ensemble | test | 1.000 | tool_b | 1.000 | +0.000 | 0.000 | 0.000 | 1.000 |
 | ensemble | unseen | 1.000 | tool_c | 0.987 | +0.013 | 0.000 | 0.000 | 1.000 |
 
+## Reproducibility
+Python 3.13.18; numpy 2.5.5, scipy 1.18.1, scikit-learn 1.10.0, xgboost 3.4.1, joblib 1.6.0.
+Exact library versions matter: with other versions of scikit-learn / XGBoost / NumPy the
+numbers can differ slightly (an independent re-run in another environment got ensemble macro-F1 0.997
+and 97.9 % after tool_c; the likely cause is library versions, not verified). For an exact re-run install `backend/requirements-local.txt`.
+The corpus itself is deterministic: compare the SHA-256 in corpus/manifest.json.
+
 Run time: 26 s on CPU.

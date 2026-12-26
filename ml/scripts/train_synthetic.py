@@ -29,6 +29,11 @@ from aip_ml.synth import synthetic_corpus  # noqa: E402
 LANG_NAMES = {"en": "English", "ru": "Russian", "kk": "Kazakh"}
 
 
+def versions() -> str:
+    from importlib.metadata import version
+    return ", ".join(f"{p} {version(p)}" for p in ("numpy", "scipy", "scikit-learn", "xgboost", "joblib"))
+
+
 def cols(rs):
     return [r.text for r in rs], [r.lang for r in rs], [r.label for r in rs]
 
@@ -120,7 +125,7 @@ def main():
     json.dump(results, open(os.path.join(a.out, "h1_h2.json"), "w"), indent=2)
     md_tab = table(results)
     summ, rows = summary(sp, ens, a.out, results["ensemble"])
-    ens.info = {"trained_on": "synthetic_v1", "n_train": len(sp["train"]), "n_dev": len(sp["dev"]),
+    ens.info = {"trained_on": "synthetic_v1", "python": sys.version.split()[0], "libraries": versions(), "n_train": len(sp["train"]), "n_dev": len(sp["dev"]),
                 "threshold_fpr1": results["ensemble"]["threshold_from_dev"], "weight_stylo": ens.w,
                 "temperature": ens.temperature, "dev_weight_scores": scores}
     os.makedirs(os.path.dirname(os.path.abspath(a.model_out)), exist_ok=True)
@@ -150,6 +155,13 @@ Detection = AI score (P(ai) + P(ai_humanized)) at or above the operating thresho
 Weight of the stylometric branch in the ensemble: {ens.w} (chosen on dev; dev macro-F1 per weight: {scores}).
 
 {md_tab}
+
+## Reproducibility
+Python {sys.version.split()[0]}; {versions()}.
+Exact library versions matter: with other versions of scikit-learn / XGBoost / NumPy the
+numbers can differ slightly (an independent re-run in another environment got ensemble macro-F1 0.997
+and 97.9 % after tool_c; the likely cause is library versions, not verified). For an exact re-run install `backend/requirements-local.txt`.
+The corpus itself is deterministic: compare the SHA-256 in corpus/manifest.json.
 
 Run time: {time.time() - t0:.0f} s on CPU.
 """

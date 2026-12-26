@@ -246,7 +246,16 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
   const [msg, setMsg] = useState("");
   const [contest, setContest] = useState("");
 
-  const load = useCallback(() => api.report(id).then(setR).catch((x) => setErr(x.message)), [id]);
+  const [contests, setContests] = useState([]);
+  const [decision, setDecision] = useState("");
+  const load = useCallback(async () => {
+    try {
+      setR(await api.report(id));
+      setContests(await api.contests(id));
+    } catch (x) {
+      setErr(x.message);
+    }
+  }, [id]);
   useEffect(() => {
     load();
   }, [load]);
@@ -337,6 +346,34 @@ function ReportView({ id, staff, name, onBack, onChanged }) {
             {msg && <p className="ok">{msg}</p>}
             {err && <p className="err">{err}</p>}
           </div>
+          {contests.length > 0 && (
+            <div className="card">
+              <h3>Review requests</h3>
+              {contests.map((c) => (
+                <div key={c.id} className="contest">
+                  <p>“{c.message}”</p>
+                  <p>
+                    <span className={`pill ${c.status === "upheld" ? "g" : c.status === "rejected" ? "r" : "y"}`}>
+                      {c.status === "open" ? "waiting for the instructor" : c.status}
+                    </span>{" "}
+                    {c.decision && <span>{c.decision}</span>}
+                  </p>
+                  {staff && c.status === "open" && (
+                    <>
+                      <textarea rows={2} value={decision} placeholder="Decision and reason (the student will see it)"
+                                onChange={(e) => setDecision(e.target.value)} />
+                      <p>
+                        <button disabled={decision.trim().length < 3}
+                                onClick={() => act(() => api.decide(c.id, "upheld", decision), "Request upheld")}>Uphold</button>{" "}
+                        <button disabled={decision.trim().length < 3}
+                                onClick={() => act(() => api.decide(c.id, "rejected", decision), "Request rejected")}>Reject</button>
+                      </p>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
           {!staff && (
             <div className="card">
               <h3>Disagree with this report?</h3>
