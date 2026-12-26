@@ -589,6 +589,54 @@
     }
    }
   },
+  "/submissions/{sub_id}/analyze": {
+   "post": {
+    "tags": [
+     "submissions"
+    ],
+    "summary": "Analyze",
+    "description": "Run (or re-run) the AI-text estimate and reference checks for one submission.",
+    "operationId": "analyze_submissions__sub_id__analyze_post",
+    "security": [
+     {
+      "OAuth2PasswordBearer": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "sub_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Sub Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ReportOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/reports": {
    "get": {
     "tags": [

@@ -87,8 +87,15 @@ def contest(report_id: int, body: ContestIn, db: Session = Depends(get_db),
 
 
 @router.get("/contests", response_model=list[ContestOut])
-def list_contests(db: Session = Depends(get_db), _: User = Depends(staff)):
-    return db.scalars(select(Contest).order_by(Contest.id)).all()
+def list_contests(report_id: int | None = None, db: Session = Depends(get_db),
+                  me: User = Depends(get_current_user)):
+    """Staff see all review requests; a student sees only their own, with the decision (FR-11)."""
+    q = select(Contest).order_by(Contest.id)
+    if me.role == Role.student:
+        q = q.where(Contest.student_id == me.id)
+    if report_id is not None:
+        q = q.where(Contest.report_id == report_id)
+    return db.scalars(q).all()
 
 
 @router.post("/contests/{contest_id}/decide", response_model=ContestOut)

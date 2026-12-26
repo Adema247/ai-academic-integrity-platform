@@ -59,7 +59,7 @@ Measurable objectives O1–O10 and success criteria SC1–SC9 are in [docs/chart
 - Automatic disciplinary decisions or grades.
 - LMS (Moodle) plug-ins; full Kazakh-language model (future work).
 
-Language scope: the MVP is English; Russian is exploratory; Kazakh is future work. This choice is to be confirmed with the supervisor.
+Language scope: the platform accepts English, Russian and Kazakh reports, and the current detector is trained on a synthetic corpus in all three languages. Training on real texts started with English (PA1 plan); the final language scope is to be confirmed with the supervisor.
 
 ## 5. Technologies
 
@@ -71,7 +71,7 @@ Language scope: the MVP is English; Russian is exploratory; Kazakh is future wor
 | ML | Multilingual encoder (XLM-R / mDeBERTa-v3) + stylometric XGBoost; SHAP explanations; Binoculars and Fast-DetectGPT as baselines |
 | Parsing | python-docx, PyMuPDF |
 | References | Crossref API, OpenAlex API, HTTP link check |
-| Frontend | React (a static clickable prototype is in `prototype/`) |
+| Frontend | React + Vite (`frontend/`, working skeleton); the earlier static prototype is in `prototype/` |
 | Deployment | Docker Compose, server in Kazakhstan for real data |
 
 Justification of each choice: section 6 of the PA1 report and [docs/architecture.md](docs/architecture.md).
@@ -99,6 +99,7 @@ Individual contribution is traceable through commits, pull requests, reviews and
 | `backend/` | FastAPI backend: API, roles, consent, parsing, collectors, contribution indicators, PDF reports; tests in `backend/tests/` |
 | `ml/` | Corpus pipeline, detectors, evaluation (H1, H2), SHAP; see [ml/README.md](ml/README.md) |
 | `evaluation/` | H3 Kendall τ analysis, SUS script; `SYNTHETIC_*` files are invented demo data, not results |
+| `frontend/` | React web interface: upload, report with flagged fragments, reference checks, release, student view |
 | `prototype/` | Static UI prototype |
 | `templates/` | Consent forms (EN/RU), blind rating form for H3 |
 | `diagrams/` | ER diagram, collection sequence, consent lifecycle |
@@ -106,9 +107,13 @@ Individual contribution is traceable through commits, pull requests, reviews and
 
 ## 8. Current status (December 2026, PA1)
 
-Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Still to do: corpus collection and real model training, reference checker evaluation, React UI, instructor interviews, H3 data collection, usability sessions and the pilot.
+Already in the repository: backend with roles, consent and retention; parsing, collectors, contribution indicators and teacher PDF report (Alina); corpus pipeline, detector code and SHAP explanations (Ademi). Since PA1: reference and link checker (Crossref, OpenAlex, HTTP) and the connection of the detector to upload: each report gets a segment-level human / AI / AI + humanizer estimate with highlighted fragments. A working React skeleton covers upload → analysis → review → release → student view. Still to do: corpus collection and real model training, reference checker evaluation, UI design and contribution screens, instructor interviews, H3 data collection, usability sessions and the pilot.
 
 ## 9. Setup and usage
+
+**Quick local run (Windows, macOS, Linux; no Docker):** install Python 3.12+, then double-click `start.bat` (Windows) or run `./start.sh`. It installs the libraries on first start, opens http://localhost:8000 and creates demo accounts (`teacher@demo.local` / `demo12345`). Sample reports in EN/RU/KZ are in `samples/`. The detector file `models/detector.joblib` is produced by `python ml/scripts/train_synthetic.py --out ml/runs/synthetic_v1 --model-out models/detector.joblib` (synthetic data, see [docs/detector-results-synthetic.md](docs/detector-results-synthetic.md)).
+
+**Docker (pilot server):**
 
 Requirements: Docker with Docker Compose.
 
@@ -124,6 +129,8 @@ Backend tests:
 ```bash
 cd backend && pip install -r requirements.txt && pytest -q
 ```
+
+Web interface: `cd frontend && npm install && npm run dev` (http://localhost:5173), see [frontend/README.md](frontend/README.md).
 
 ML pipeline: see [ml/README.md](ml/README.md).
 

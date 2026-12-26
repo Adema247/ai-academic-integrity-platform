@@ -17,6 +17,10 @@ REF_HEAD_RE = re.compile(
     r"список источников|литература|пайдаланылған әдебиеттер)\s*$", re.I)
 
 
+# start of a numbered / bracketed reference entry: "[3] ...", "3. Smith", "3) ..."
+REF_ENTRY_RE = re.compile(r"^\s*(\[\d{1,3}\]|\d{1,3}[.)]\s+[A-ZА-ЯЁӘҒҚҢӨҰҮҺІ])")
+
+
 class ParseError(ValueError):
     pass
 
@@ -32,6 +36,7 @@ class Extraction:
     table_captions: list[str] = field(default_factory=list)
     tables: list[list[list[str]]] = field(default_factory=list)
     images: int = 0
+    hyperlinks: list[str] = field(default_factory=list)  # link targets that are not visible text
     warnings: list[str] = field(default_factory=list)
 
     def summary(self) -> dict:
@@ -67,7 +72,7 @@ def detect_language(text: str) -> str:
 
 def _post_process(ex: Extraction) -> Extraction:
     ex.text = "\n".join(ex.paragraphs)
-    ex.links = URL_RE.findall(ex.text)
+    ex.links = URL_RE.findall(ex.text) + ex.hyperlinks
     ex.dois = [d.rstrip(".,;") for d in DOI_RE.findall(ex.text)]
     in_refs = False
     for p in ex.paragraphs:
@@ -97,10 +102,11 @@ def parse_docx(data: bytes) -> Extraction:
     for t in d.tables:
         ex.tables.append([[c.text.strip() for c in row.cells] for row in t.rows])
     ex.images = len(d.inline_shapes)
-    # hyperlinks are stored as relationships, not in paragraph text
+    # hyperlinks are stored as relationships, not in paragraph text; they are checked as links
+    # but never added to the paragraphs (they would land after the reference list)
     for rel in d.part.rels.values():
         if "hyperlink" in rel.reltype and rel.is_external:
-            ex.paragraphs.append(rel.target_ref)
+            ex.hyperlinks.append(rel.target_ref)
     return _post_process(ex)
 
 
@@ -113,22 +119,64 @@ def parse_pdf(data: bytes) -> Extraction:
         raise ParseError(f"Cannot open PDF: {e}") from e
     ex = Extraction()
     for page in doc:
-        ex.paragraphs += [b[4].strip() for b in page.get_text("blocks") if b[4].strip()]
+        for b in page.get_text("blocks"):
+            ex.paragraphs += _split_block(b[4])
         ex.images += len(page.get_images())
-        ex.paragraphs += [l["uri"] for l in page.get_links() if l.get("uri")]
+        ex.hyperlinks += [l["uri"] for l in page.get_links() if l.get("uri")]
     if sum(len(p) for p in ex.paragraphs) < 50:
         raise ParseError("PDF has no text layer (scanned document); not supported in v1")
     ex.warnings.append("PDF tables are extracted as text blocks only")
     return _post_process(ex)
 
 
-SUPPORTED = {".docx": parse_docx, ".pdf": parse_pdf}
+def _split_block(block: str) -> list[str]:
+    """A PDF text block can hold a heading together with the paragraphs after it
+    ("References\n[1] ...\n[2] ..."). Lines that are headings, captions or start a new
+    reference entry become separate paragraphs; other lines are joined (soft line breaks)."""
+    out: list[str] = []
+    cur: list[str] = []
+    for line in (l.strip() for l in block.splitlines()):
+        if not line:
+            continue
+        starts_new = bool(REF_HEAD_RE.match(line) or FIG_RE.match(line) or TABLE_CAP_RE.match(line)
+                          or REF_ENTRY_RE.match(line))
+        if starts_new and cur:
+            out.append(" ".join(cur))
+            cur = []
+        cur.append(line)
+        if REF_HEAD_RE.match(line):  # a heading is a paragraph of its own
+            out.append(" ".join(cur))
+            cur = []
+    if cur:
+        out.append(" ".join(cur))
+    return [re.sub(r"(\w)- (\w)", r"\1\2", p) for p in out]  # undo hyphenation at line ends
+
+
+def parse_txt(data: bytes) -> Extraction:
+    for enc in ("utf-8-sig", "cp1251"):
+        try:
+            text = data.decode(enc)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise ParseError("Cannot decode TXT file; save it as UTF-8")
+    ex = Extraction()
+    ex.paragraphs = [p.strip().replace("\n", " ") for p in re.split(r"\n\s*\n|\r\n\s*\r\n", text) if p.strip()]
+    if len(ex.paragraphs) <= 2:  # one line per paragraph
+        ex.paragraphs = [l.strip() for l in text.splitlines() if l.strip()]
+    if sum(len(p) for p in ex.paragraphs) < 50:
+        raise ParseError("Text file is empty or too short")
+    return _post_process(ex)
+
+
+SUPPORTED = {".docx": parse_docx, ".pdf": parse_pdf, ".txt": parse_txt}
 
 
 def parse_file(filename: str, data: bytes) -> Extraction:
     ext = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
     if ext not in SUPPORTED:
-        raise ParseError(f"Unsupported file type '{ext or filename}'. Use DOCX or PDF.")
+        raise ParseError(f"Unsupported file type '{ext or filename}'. Use DOCX, PDF or TXT.")
     return SUPPORTED[ext](data)
 
 

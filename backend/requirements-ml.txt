@@ -1,0 +1,7 @@
+# Detector runtime (ml/aip_ml, stylometric XGBoost + SHAP). Installed in the Docker image.
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+shap>=0.45
+joblib>=1.3

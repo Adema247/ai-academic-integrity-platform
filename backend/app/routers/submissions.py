@@ -2,8 +2,9 @@
 import hashlib
 import json
 import os
+import uuid
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -11,7 +12,8 @@ from ..config import settings
 from ..db import get_db
 from ..deps import audit, staff
 from ..models import Report, Role, Submission, User
-from ..schemas import SubmissionOut
+from ..schemas import ReportOut, SubmissionOut
+from ..services.analysis import analyze_in_background, analyze_submission
 from ..services.parsing import ParseError, detect_language, iter_zip, parse_file
 from ..services.privacy import has_consent
 
@@ -19,12 +21,13 @@ router = APIRouter(prefix="/submissions", tags=["submissions"])
 
 
 def _store(data: bytes, sha: str, filename: str) -> str:
+    """One file per submission (random name, no student name on disk). Files are never shared
+    between submissions, so erasing one student's data cannot delete another student's file."""
     os.makedirs(settings.upload_dir, exist_ok=True)
     ext = filename.rsplit(".", 1)[-1].lower()
-    path = os.path.join(settings.upload_dir, f"{sha}.{ext}")  # no student name on disk
-    if not os.path.exists(path):
-        with open(path, "wb") as f:
-            f.write(data)
+    path = os.path.join(settings.upload_dir, f"{uuid.uuid4().hex}.{ext}")
+    with open(path, "wb") as f:
+        f.write(data)
     return path
 
 
@@ -66,7 +69,7 @@ def _ingest(db: Session, me: User, student: User, filename: str, data: bytes,
 
 
 @router.post("", status_code=201)
-async def upload(file: UploadFile = File(...), student_id: int | None = Form(None),
+async def upload(background: BackgroundTasks, file: UploadFile = File(...), student_id: int | None = Form(None),
                  project_id: int | None = Form(None), mapping: str = Form("{}"),
                  db: Session = Depends(get_db), me: User = Depends(staff)):
     data = await file.read()
@@ -96,6 +99,10 @@ async def upload(file: UploadFile = File(...), student_id: int | None = Form(Non
             raise HTTPException(422, "student_id of an existing student is required")
         results.append(_ingest(db, me, st, name, data, project_id))
     db.commit()
+    accepted = [r["submission_id"] for r in results if r["status"] == "accepted"]
+    if accepted and settings.analyze_on_upload:
+        # AI-text estimate and reference checks run after the response is sent.
+        background.add_task(analyze_in_background, accepted)
     return {"results": results,
             "accepted": sum(r["status"] == "accepted" for r in results),
             "rejected": sum(r["status"] != "accepted" for r in results)}
@@ -112,3 +119,18 @@ def get_submission(sub_id: int, db: Session = Depends(get_db), _: User = Depends
     if not s:
         raise HTTPException(404, "Submission not found")
     return s
+
+
+@router.post("/{sub_id}/analyze", response_model=ReportOut)
+def analyze(sub_id: int, db: Session = Depends(get_db), me: User = Depends(staff)):
+    """Run (or re-run) the AI-text estimate and reference checks for one submission."""
+    s = db.get(Submission, sub_id)
+    if not s:
+        raise HTTPException(404, "Submission not found")
+    current = db.scalars(select(Report).where(Report.submission_id == s.id, Report.kind == "text")).first()
+    if current is not None and current.status.value != "draft":
+        raise HTTPException(409, "Report already released; re-analysis is not allowed")
+    report = analyze_submission(db, s)
+    audit(db, me, "analyze", f"submission:{s.id}")
+    db.commit()
+    return report

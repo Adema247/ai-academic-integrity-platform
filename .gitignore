@@ -6,3 +6,6 @@ data/
 *.db
 .venv/
 node_modules/
+/models/
+/frontend/dist/
+ml/runs/

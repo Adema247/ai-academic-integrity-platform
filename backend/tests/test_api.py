@@ -68,6 +68,10 @@ def test_upload_parse_release_contest(client, world):
     d = client.post(f"/contests/{c.json()['id']}/decide", headers=world["teacher"],
                     json={"status": "upheld", "decision": "Drafts confirm authorship."})
     assert d.json()["status"] == "upheld"
+    # FR-11: the student sees the decision on their own request, other students see nothing
+    mine = client.get(f"/contests?report_id={rep['id']}", headers=world["h1"]).json()
+    assert mine[0]["status"] == "upheld" and mine[0]["decision"] == "Drafts confirm authorship."
+    assert client.get("/contests", headers=world["h2"]).json() == []
 
 
 def test_zip_batch_and_bad_files(client, world):

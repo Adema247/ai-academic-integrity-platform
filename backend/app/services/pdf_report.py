@@ -19,8 +19,9 @@ from reportlab.platypus import (
     KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu",
-             os.path.join(os.path.dirname(__file__), "fonts")]
+# bundled copy first (works on Windows and macOS), then the usual Linux locations
+FONT_DIRS = [os.path.join(os.path.dirname(__file__), "fonts"),
+             "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu"]
 CLASS_NAMES = ["Human-written", "AI-generated", "AI + humanizer"]
 STATUS_COLORS = {"Verified": "#1b7f3b", "OK": "#1b7f3b", "Reachable": "#1b7f3b",
                  "Not verified": "#9a6700", "Warning": "#9a6700", "Partly matching": "#9a6700",

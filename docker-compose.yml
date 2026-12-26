@@ -17,10 +17,15 @@ services:
     env_file: .env
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-aip}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-aip}
+      # detector code from ml/ and the trained model (see ml/README.md)
+      ML_PATH: /ml
     depends_on:
       db: {condition: service_healthy}
     ports: ["8000:8000"]
-    volumes: [uploads:/data/uploads]
+    volumes:
+      - uploads:/data/uploads
+      - ./ml:/ml:ro
+      - ./models:/models:ro
   retention:
     build: ./backend
     env_file: .env
